@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WebGuard & QR Detector</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       HEADER
+  ════════════════════════════════════════ -->
+  <div class="header">
+    <div class="header-left">
+      <div class="logo-wrap">
+        <span class="logo-icon">🛡️</span>
+        <div>
+          <div class="logo-title">WebGuard Pro</div>
+          <div class="logo-sub">Security & QR Suite</div>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="status-badge" id="headerBadge">
+        <span class="badge-dot"></span>
+        <span class="badge-text">Scanning...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION TABS
+  ════════════════════════════════════════ -->
+  <div class="nav-tabs">
+    <button class="nav-btn active" data-tab="webguard">
+      <span class="nav-icon">🛡️</span>
+      <span class="nav-label">WebGuard</span>
+    </button>
+    <button class="nav-btn" data-tab="analytics">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Analytics</span>
+    </button>
+    <button class="nav-btn" data-tab="scan">
+      <span class="nav-icon">🔍</span>
+      <span class="nav-label">QR Scan</span>
+    </button>
+    <button class="nav-btn" data-tab="upload">
+      <span class="nav-icon">📁</span>
+      <span class="nav-label">Upload</span>
+    </button>
+    <button class="nav-btn" data-tab="camera">
+      <span class="nav-icon">📷</span>
+      <span class="nav-label">Camera</span>
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       TAB 1 — WEBGUARD
+  ════════════════════════════════════════ -->
+  <div class="tab-panel active" id="tab-webguard">
+
+    <!-- Threat Status Card -->
+    <div class="threat-card checking" id="statusCard">
+      <div class="threat-bg-glow" id="threatGlow"></div>
+      <div class="threat-inner">
+        <div class="threat-icon-wrap">
+          <div class="threat-icon" id="threatIcon">
+            <div class="spinner" id="spinner"></div>
+          </div>
+          <div class="threat-ring" id="threatRing"></div>
+        </div>
+        <div class="threat-info">
+          <div class="threat-title" id="statusTitle">Analyzing Site...</div>
+          <div class="threat-reason" id="statusReason">
+            Running security checks
+          </div>
+        </div>
+        <div class="threat-score-wrap">
+          <svg class="score-ring" viewBox="0 0 60 60">
+            <circle class="score-bg"    cx="30" cy="30" r="24"/>
+            <circle class="score-fill"  cx="30" cy="30" r="24"
+                    id="scoreCircle" stroke-dasharray="0 151"/>
+          </svg>
+          <div class="score-number" id="scoreNumber">--</div>
+          <div class="score-label">Score</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- URL Analysis -->
+    <div class="glass-card">
+      <div class="card-header-row">
+        <span class="card-icon">🔗</span>
+        <span class="card-title">URL Analysis</span>
+      </div>
+      <div class="url-display" id="urlText">Loading...</div>
+    </div>
+
+    <!-- Security Checks Grid -->
+    <div class="checks-grid" id="checksGrid">
+      <div class="check-item" id="chk-https">
+        <div class="check-icon">🔒</div>
+        <div class="check-label">HTTPS</div>
+        <div class="check-status pending">--</div>
+      </div>
+      <div class="check-item" id="chk-domain">
+        <div class="check-icon">🌐</div>
+        <div class="check-label">Domain</div>
+        <div class="check-status pending">--</div>
+      </div>
+      <div class="check-item" id="chk-keywords">
+        <div class="check-icon">🔑</div>
+        <div class="check-label">Keywords</div>
+        <div class="check-status pending">--</div>
+      </div>
+      <div class="check-item" id="chk-subdomain">
+        <div class="check-icon">🗂️</div>
+        <div class="check-label">Subdomain</div>
+        <div class="check-status pending">--</div>
+      </div>
+      <div class="check-item" id="chk-ip">
+        <div class="check-icon">📡</div>
+        <div class="check-label">IP Check</div>
+        <div class="check-status pending">--</div>
+      </div>
+      <div class="check-item" id="chk-whitelist">
+        <div class="check-icon">✅</div>
+        <div class="check-label">Whitelist</div>
+        <div class="check-status pending">--</div>
+      </div>
+    </div>
+
+    <!-- Rescan Button -->
+    <button class="primary-btn" id="scanBtn">
+      <span>🔄</span> Re-Scan This Page
+    </button>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       TAB 2 — ANALYTICS
+  ════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-analytics">
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number" id="statTotal">0</div>
+        <div class="stat-label">Total Scans</div>
+      </div>
+      <div class="stat-card safe-stat">
+        <div class="stat-number" id="statSafe">0</div>
+        <div class="stat-label">Safe Sites</div>
+      </div>
+      <div class="stat-card danger-stat">
+        <div class="stat-number" id="statDanger">0</div>
+        <div class="stat-label">Threats</div>
+      </div>
+    </div>
+
+    <!-- Donut Chart -->
+    <div class="glass-card">
+      <div class="card-header-row">
+        <span class="card-icon">🍩</span>
+        <span class="card-title">Threat Distribution</span>
+      </div>
+      <div class="chart-center-wrap">
+        <svg class="donut-chart" viewBox="0 0 140 140" id="donutSvg">
+          <circle class="donut-bg"     cx="70" cy="70" r="52"/>
+          <circle class="donut-safe"   cx="70" cy="70" r="52"
+                  id="donutSafe"
+                  stroke-dasharray="0 327" stroke-dashoffset="-82"/>
+          <circle class="donut-danger" cx="70" cy="70" r="52"
+                  id="donutDanger"
+                  stroke-dasharray="0 327" stroke-dashoffset="-82"/>
+        </svg>
+        <div class="donut-center">
+          <div class="donut-pct" id="safePercent">--%</div>
+          <div class="donut-lbl">Safe Rate</div>
+        </div>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item">
+          <div class="legend-dot safe-dot"></div>
+          <span id="legendSafe">Safe (0)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot danger-dot"></div>
+          <span id="legendDanger">Threats (0)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bar Chart — Threat Reasons -->
+    <div class="glass-card">
+      <div class="card-header-row">
+        <span class="card-icon">📊</span>
+        <span class="card-title">Threat Reasons</span>
+      </div>
+      <div class="bar-chart" id="barChart">
+        <div class="bar-empty">No threat data yet</div>
+      </div>
+    </div>
+
+    <!-- Activity Timeline -->
+    <div class="glass-card">
+      <div class="card-header-row">
+        <span class="card-icon">📈</span>
+        <span class="card-title">Scan Activity</span>
+      </div>
+      <canvas id="lineChart" width="320" height="100"></canvas>
+    </div>
+
+    <!-- Clear History -->
+    <button class="danger-btn" id="clearHistoryBtn">
+      🗑️ Clear History
+    </button>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       TAB 3 — QR SCAN PAGE
+  ════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-scan">
+    <div class="qr-hero">
+      <div class="qr-hero-icon">🔍</div>
+      <div class="qr-hero-title">Page QR Scanner</div>
+      <div class="qr-hero-sub">
+        Detects all QR codes & barcodes in webpage images
+      </div>
+    </div>
+    <button class="primary-btn" id="scanPageBtn">
+      🔍 Scan Current Page
+    </button>
+    <div class="status-msg" id="scanStatus"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       TAB 4 — UPLOAD
+  ════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-upload">
+    <label class="drop-zone" id="dropZone">
+      <div class="drop-anim">
+        <div class="drop-icon-big">📁</div>
+        <div class="drop-rings">
+          <div class="drop-ring r1"></div>
+          <div class="drop-ring r2"></div>
+        </div>
+      </div>
+      <div class="drop-text">Click or Drag & Drop Image</div>
+      <div class="drop-sub">PNG · JPG · WEBP · GIF supported</div>
+      <input type="file" id="fileInput" accept="image/*" hidden/>
+    </label>
+    <div class="selected-file" id="selectedFileName"></div>
+    <button class="primary-btn" id="uploadScanBtn">🔎 Detect Code</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       TAB 5 — CAMERA
+  ════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-camera">
+    <div class="camera-container">
+      <video id="videoFeed" autoplay muted playsinline></video>
+      <div class="camera-overlay" id="cameraOverlay">
+        <div class="scan-frame">
+          <div class="scan-corner tl"></div>
+          <div class="scan-corner tr"></div>
+          <div class="scan-corner bl"></div>
+          <div class="scan-corner br"></div>
+          <div class="scan-line" id="scanLine"></div>
+        </div>
+      </div>
+    </div>
+    <div class="cam-btns">
+      <button class="primary-btn" id="startCameraBtn">📷 Start Camera</button>
+      <button class="danger-btn"  id="stopCameraBtn"
+              style="display:none">⛔ Stop Camera</button>
+    </div>
+    <div class="status-msg" id="cameraStatus"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       QR RESULTS (shared)
+  ════════════════════════════════════════ -->
+  <div class="results-panel" id="resultsBox" style="display:none">
+    <div class="results-header">
+      <span>📋 Results</span>
+      <div class="results-actions">
+        <button class="mini-btn copy-btn" id="copyAllBtn">📋 Copy All</button>
+        <button class="mini-btn clear-btn" id="clearBtn">✕ Clear</button>
+      </div>
+    </div>
+    <div id="resultsList"></div>
+  </div>
+
+  <div class="no-result" id="noResult" style="display:none">
+    <div class="no-result-icon">🔎</div>
+    <div>No QR code or barcode found</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>WebGuard Pro v2.0</span>
+    <span class="footer-sep">•</span>
+    <span>Stay Safe Online 🔒</span>
+  </div>
+
+  <script src="jsqr.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
